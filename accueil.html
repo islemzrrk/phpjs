@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Friends And Fries</title>
+    <link rel="stylesheet" href="shared.css" >
+  <link rel="stylesheet" href="style.css" >
+  <script src="script.js"></script>
+  <script src="api.js"></script>
+  <script src="shared.js"></script>
+  
+</head>
+<body>
+<nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">
+      <img src="logo.png" alt="Logo" class="logo-img"/>
+      <span class="nav-logo-text">Friends And Fries</span>
+    </a>
+    <ul class="nav-links">
+  <ul class="nav-links">
+    <li><a href="accueil.html" class="nav-link active">Accueil</a></li>
+    <li><a href="menu.html" class="nav-link">Menu</a></li>
+    <li><a href="reservation.html" class="nav-link">Réservation</a></li>
+    <li><a href="commande.html" class="nav-link">Commander</a></li>
+    <li><a href="reclamation.html" class="nav-link">Contact</a></li>
+    <li><a href="events.html" class="nav-link">Evenements</a></li>
+    </ul>
+    <div class="nav-actions">
+      <span id="navUser" class="nav-user-name"></span>
+      <a href="login.html"><button class="nav-btn-ghost" id="navBtnLogin">Connexion</button></a>
+      <button class="nav-btn-ghost" id="navBtnLogout" style="display:none">Déconnexion</button>
+      <a href="reservation.html"><button class="nav-btn-gold">Réserver une table </button></a>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </nav>
+ 
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="accueil.html">Accueil</a>
+    <a href="menu.html">Menu</a>
+    <a href="events.html">Événements</a>
+    <a href="reservation.html">Réservation</a>
+    <a href="commande.html">Commander</a>
+    <a href="reclamation.html">Contact</a>
+    <a href="login.html">Connexion</a>
+  </div>
+ 
+  <section class="hero">
+    <div class="hero-grain"></div>
+    <div class="hero-content">
+      <span class="hero-badge">Depuis 1998 · Tunis, Tunisie</span>
+      <h1 class="hero-title">
+        L'art du café,
+        <em>la chaleur du foyer</em>
+      </h1>
+      <p class="hero-desc">
+        Un havre de saveurs au cœur de la ville. Cuisine raffinée, ambiance chaleureuse,
+        et des moments inoubliables autour d'une bonne table.
+      </p>
+      <div class="hero-btns">
+        <a href="reservation.html"><button class="btn btn-gold" style="padding:14px 34px">Réserver une table</button></a>
+        <a href="menu.html"><button class="btn btn-outline" style="padding:14px 34px">Voir le menu</button></a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-n">200+</span><span class="stat-l">Plats</span></div>
+        <div class="stat-sep"></div>
+        <div class="stat"><span class="stat-n">4.9 ★</span><span class="stat-l">Note client</span></div>
+        <div class="stat-sep"></div>
+        <div class="stat"><span class="stat-n">26 ans</span><span class="stat-l">D'expérience</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-img-wrap">
+        <div class="hero-img">
+          <img src="img.jpg" alt="Friends And Fries" onerror="this.parentNode.innerHTML=`<div class='hero-img-fallback'><span>🍽️</span><p>Friends And Fries<br>Café · Resto</p></div>`"/>
+        </div>
+        <div class="float-card top">
+          <span class="fc-icon">⭐</span>
+          <span class="fc-label">Chef étoilé</span>
+          <span class="fc-val">Cuisine Gourmet</span>
+        </div>
+        <div class="float-card bottom">
+          <span class="fc-icon">🕐</span>
+          <span class="fc-label">Ouvert aujourd'hui</span>
+          <span class="fc-val">10h00 – 00h30</span>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <div class="features-strip">
+    <div class="strip-track" id="stripTrack">
+      <div class="feat-item"><span class="feat-icon">🚚</span> Livraison gratuite dès 80 TND</div>
+      <div class="feat-item"><span class="feat-icon">⏱️</span> Prêt en 20 minutes</div>
+      <div class="feat-item"><span class="feat-icon">📅</span> Réservation instantanée</div>
+      <div class="feat-item"><span class="feat-icon">🌿</span> Ingrédients frais du marché</div>
+      <div class="feat-item"><span class="feat-icon">🏆</span> Chef récompensé</div>
+      <div class="feat-item"><span class="feat-icon">🎵</span> Soirées live music</div>
+      <div class="feat-item"><span class="feat-icon">🚚</span> Livraison gratuite dès 80 TND</div>
+      <div class="feat-item"><span class="feat-icon">⏱️</span> Prêt en 20 minutes</div>
+      <div class="feat-item"><span class="feat-icon">📅</span> Réservation instantanée</div>
+      <div class="feat-item"><span class="feat-icon">🌿</span> Ingrédients frais du marché</div>
+      <div class="feat-item"><span class="feat-icon">🏆</span> Chef récompensé</div>
+      <div class="feat-item"><span class="feat-icon">🎵</span> Soirées live music</div>
+    </div>
+  </div>
+ 
+  <section class="menu-preview">
+    <div class="section-header">
+      <span class="section-tag">Notre carte</span>
+      <h2 class="section-title">Le Menu <em>du Chef</em></h2>
+      <p class="section-desc">Des recettes authentiques, revisitées avec passion et des ingrédients sélectionnés chaque matin.</p>
+    </div>
+    <div class="menu-cats" id="menuCats">
+      <button class="cat-btn active" data-cat="all">Tout</button>
+      <button class="cat-btn" data-cat="Plat principal">🍽️ Plats</button>
+      <button class="cat-btn" data-cat="Dessert">🍫 Desserts</button>
+      <button class="cat-btn" data-cat="Boisson">☕ Boissons</button>
+    </div>
+    <div class="menu-preview-grid" id="menuPreviewGrid"></div>
+    <div class="menu-cta">
+      <a href="menu.html"><button class="btn btn-outline" style="padding:13px 38px">Voir tout le menu →</button></a>
+    </div>
+  </section>
+ 
+  <section class="events-section" id="events">
+    <div class="section-header">
+      <span class="section-tag">Agenda</span>
+      <h2 class="section-title">Nos <em>Événements</em></h2>
+      <p class="section-desc">Soirées thématiques, dégustations exclusives, concerts live — vivez des expériences uniques chez Friends And Fries.</p>
+    </div>
+    <div class="events-grid">
+ 
+    <div class="event-card featured">
+  <div class="event-card-visual">
+    <img src="events/gultrah.webp">
+    <span class="event-badge">Ce vendredi</span>
+  </div>
+  <div class="event-card-body">
+    <div class="event-meta">
+      <span class="event-meta-item"><span class="event-meta-icon">📅</span> Vendredi 11 Avril 2025</span>
+      <span class="event-meta-item"><span class="event-meta-icon">🕗</span> 20h00 – 00h00</span>
+      <span class="event-meta-item"><span class="event-meta-icon">🎟️</span> Réservation obligatoire</span>
+      <span class="event-price-tag">100 TND par personne</span>
+    </div>
+
+    <div class="event-title">Soirée Live avec Gultrah Sound & Halim Yousfi</div>
+
+    <p class="event-desc">
+      Venez profiter d’une soirée exceptionnelle animée par le groupe Gultrah Sound accompagné de Halim Yousfi.
+      Une ambiance musicale unique vous attend dans un cadre chaleureux, idéale pour passer un moment inoubliable entre amis ou en famille.
+    </p><em>⚠️ Les places sont limitées et la réservation est obligatoire.</em>
+    </p>
+
+    <div class="event-price">
+      <span class="event-price-tag">Entrée sur réservation</span>
+      <span class="event-price-note">· places limitées</span>
+    </div>
+
+    <div class="event-countdown" id="countdown"></div>
+
+    <button class="event-btn" onclick="showToast('🎉 Réservation envoyée avec succès !', 'success')">
+      Réserver ma place →
+    </button>
+  </div>
+</div>
+ 
+<div class="event-card">
+  <div class="event-card-body">
+    <div class="event-meta">
+      <span class="event-meta-item"><span class="event-meta-icon">📅</span> Sam 19 Avril</span>
+      <span class="event-meta-item"><span class="event-meta-icon">🕗</span> 21h – 01h</span>
+    </div>
+
+    <div class="event-title">Soirée Karaoké Party</div>
+
+    <p class="event-desc">
+      Prenez le micro et libérez la star en vous ! 
+      Une soirée karaoké pleine d’ambiance, de rires et de musique avec vos chansons préférées.
+      Venez entre amis et créez des souvenirs inoubliables !
+    </p>
+
+    <div class="event-price">
+      <span class="event-price-tag">Entrée libre</span>
+      <span class="event-price-note">· consommation sur place</span>
+    </div>
+
+    <button class="event-btn" onclick="showToast('🎤 Inscription au karaoké confirmée !', 'success')">
+      Participer →
+    </button>
+  </div>
+</div>
+ 
+      <div class="event-card">
+        <div class="event-card-body">
+          <div class="event-meta">
+            <span class="event-meta-item"><span class="event-meta-icon">📅</span> Dim 27 Avril</span>
+            <span class="event-meta-item"><span class="event-meta-icon">🕙</span> 10h – 13h</span>
+          </div>
+          <div class="event-title">Masterclass du Chef</div>
+          <p class="event-desc">Apprenez les secrets de notre chef en cuisine. Technique, astuces et dégustation de vos créations à la fin.</p>
+          <div class="event-price">
+            <span class="event-price-tag">120 TND</span>
+            <span class="event-price-note">/ personne · tablier offert</span>
+          </div>
+          <button class="event-btn" onclick="showToast('👨‍🍳 Inscription masterclass enregistrée !', 'success')">Réserver →</button>
+        </div>
+      </div>
+      <div class="event-card">
+  <div class="event-card-body">
+    <div class="event-meta">
+      <span class="event-meta-item"><span class="event-meta-icon">📅</span> Sam 30 Avril</span>
+      <span class="event-meta-item"><span class="event-meta-icon">🕗</span> 20h – 00h</span>
+    </div>
+
+    <div class="event-title">Soirée Italienne </div>
+
+    <p class="event-desc">
+      Plongez dans l’ambiance chaleureuse de l’Italie le temps d’une soirée !
+      Savourez des spécialités italiennes authentiques : pâtes fraîches, pizzas, tiramisu,
+      accompagnées de musique italienne pour une expérience 100% dolce vita.
+    </p>
+
+    <div class="event-price">
+      <span class="event-price-tag">Menu à 65 TND</span>
+      <span class="event-price-note">/ personne</span>
+    </div>
+
+    <button class="event-btn" onclick="showToast('🍝 Réservation pour la soirée italienne confirmée !', 'success')">
+      Réserver →
+    </button>
+  </div>
+</div>
+ 
+
+  </section>
+ 
+  <!-- RESERVATION FORM -->
+  <section class="resa-section">
+    <div class="resa-inner">
+      <div class="resa-info">
+        <div class="section-header">
+          <span class="section-tag">Réservation</span>
+          <h2 class="section-title">Réservez votre <em>table</em></h2>
+          <p class="section-desc">Garantissez votre place et profitez d'une expérience inoubliable.</p>
+        </div>
+        <div class="resa-points">
+          <div class="resa-point">
+            <span class="resa-point-icon">⚡</span>
+            <div class="resa-point-text">
+              <strong>Confirmation instantanée</strong>
+              <p>Votre numéro de réservation généré en secondes.</p>
+            </div>
+          </div>
+          <div class="resa-point">
+            <span class="resa-point-icon">🕐</span>
+            <div class="resa-point-text">
+              <strong>Horaires d'ouverture</strong>
+              <p>Lun–Ven : 11h – 23h · Sam–Dim : 10h – 00h</p>
+            </div>
+          </div>
+          <div class="resa-point">
+            <span class="resa-point-icon">📍</span>
+            <div class="resa-point-text">
+              <strong>12, Avenue Habib Bourguiba</strong>
+              <p>Tunis, 1001, Tunisie · +216 71 234 567</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="resa-form-wrap">
+        <form class="resa-form" id="resaFormHome">
+          <h3>Réserver une table</h3>
+          <div class="form-group">
+            <label class="form-label">Nom complet</label>
+            <input type="text" id="rNom" class="form-input" placeholder="Prénom Nom" required/>
+          </div>
+          <div class="form-row" style="margin-bottom:16px">
+            <div class="form-group">
+              <label class="form-label">Date</label>
+              <input type="date" id="rDate" class="form-input" required/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Heure</label>
+              <select id="rHeure" class="form-select">
+                <option>11:00</option><option>12:00</option><option>13:00</option>
+                <option>14:00</option><option>19:00</option><option>20:00</option>
+                <option>21:00</option><option>22:00</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:26px">
+            <label class="form-label">Nombre de personnes</label>
+            <select id="rPersonnes" class="form-select">
+              <option>1 personne</option>
+              <option selected>2 personnes</option>
+              <option>3 personnes</option>
+              <option>4 personnes</option>
+              <option>5 personnes</option>
+              <option>6+ personnes</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-gold btn-full" style="padding:15px">
+            Réserver maintenant →
+          </button>
+          <p style="text-align:center;margin-top:12px;font-size:0.78rem;color:var(--text-muted)">
+            Ou <a href="reservation.html" style="color:var(--gold)">accédez au formulaire complet →</a>
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+ 
+  <section class="map-section" id="localisation">
+    <div class="map-inner">
+      <div class="map-info">
+        <div class="section-header">
+          <span class="section-tag">Nous trouver</span>
+          <h2 class="section-title">Notre <em>Adresse</em></h2>
+          <p class="section-desc">Au cœur de l'Avenue Habib Bourguiba, facilement accessible en voiture, taxi ou métro léger.</p>
+        </div>
+        <div class="map-details">
+          <div class="map-detail">
+            <span class="map-detail-icon">📍</span>
+            <div class="map-detail-text">
+              <strong>Adresse</strong>
+              <span>12, Avenue Habib Bourguiba<br>Tunis, 1001, Tunisie</span>
+            </div>
+          </div>
+          <div class="map-detail">
+            <span class="map-detail-icon">📞</span>
+            <div class="map-detail-text">
+              <strong>Téléphone</strong>
+              <span>+216 71 234 567<br>contact@friendsandfries.tn</span>
+            </div>
+          </div>
+          <div class="map-detail">
+            <span class="map-detail-icon">🕐</span>
+            <div class="map-detail-text">
+              <strong>Horaires</strong>
+              <span>Lundi – Vendredi : 10h00 – 00h30<br>Samedi – Dimanche : 9h00 – 2h00</span>
+            </div>
+          </div>
+          <div class="map-detail">
+            <span class="map-detail-icon">🚇</span>
+            <div class="map-detail-text">
+              <strong>Accès</strong>
+              <span>Métro léger : Station République<br>Parking disponible à 200m</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="map-embed-wrap">
+  <iframe
+    src="https://www.google.com/maps?q=36.8186,10.1815&z=15&output=embed"
+    width="100%"
+    height="350"
+    style="border:0; border-radius:10px;"
+    loading="lazy"
+    title="Localisation Friends And Fries">
+  </iframe>
+
+  <p style="margin-top:10px; font-size:14px;">
+    📍 Friends And Fries – Avenue Habib Bourguiba, Tunis<br>
+    <a href="https://www.google.com/maps?q=36.8186,10.1815" target="_blank">
+      Voir sur Google Maps
+    </a>
+  </p>
+</div>
+</section>
+
+
+<section class="temoignages">
+    <div class="section-header">
+      <span class="section-tag">Avis clients</span>
+      <h2 class="section-title">Ce que disent <em>nos clients</em></h2>
+      <p class="section-desc">Des centaines de clients satisfaits nous font confiance depuis 1998</p>
+    </div>
+    <div class="temo-grid">
+      <div class="temo-card" style="animation-delay:0s">
+        <div class="temo-stars">★★★★★</div>
+        <p class="temo-text">« Une expérience culinaire exceptionnelle. Le burger était parfait, et l'ambiance du restaurant est vraiment chaleureuse. Je reviendrai sans hésiter. »</p>
+        <div class="temo-author">
+          <div class="temo-avatar">👤</div>
+          <div><div class="temo-name">chaima</div><div class="temo-date">Mars 2026</div></div>
+        </div>
+      </div>
+      <div class="temo-card" style="animation-delay:0.1s">
+        <div class="temo-stars">★★★★★</div>
+        <p class="temo-text">« Le meilleur café de Tunis. La commande en ligne est super pratique, livraison rapide et les plats arrivent chauds. Le tiramisu est divin ! »</p>
+        <div class="temo-author">
+          <div class="temo-avatar">👤</div>
+          <div><div class="temo-name">Ahmed </div><div class="temo-date">Janvier 2026</div></div>
+        </div>
+      </div>
+      <div class="temo-card" style="animation-delay:0.2s">
+        <div class="temo-stars">★★★★★</div>
+        <p class="temo-text">« Réservation facile en ligne, accueil impeccable, cuisine raffinée. L'équipe est aux petits soins. Une belle découverte que je recommande à tous ! »</p>
+        <div class="temo-author">
+          <div class="temo-avatar">👤</div>
+          <div><div class="temo-name">Mohamed </div><div class="temo-date">Février 2026</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ 
+  <section class="cta-section">
+    <span class="section-tag">Rejoignez-nous</span>
+    <h2 class="section-title">Prêt à vivre <em>l'expérience</em> ?</h2>
+    <p class="section-desc">Réservez votre table ou commandez en ligne dès maintenant.</p>
+    <div class="cta-btns">
+      <a href="reservation.html"><button class="btn btn-gold" style="padding:15px 42px">Réserver une table</button></a>
+      <a href="commande.html"><button class="btn btn-outline" style="padding:15px 42px">Commander en ligne</button></a>
+    </div>
+  </section>
+ <footer class="footer">
+  <div class="footer-inner">
+ 
+    <div class="footer-brand">
+      <div class="footer-brand-logo">
+        <img src="logo.png" alt="Logo Friends And Fries"/>
+        <span class="footer-brand-name">Friends And Fries</span>
+      </div>
+      <p class="footer-brand-desc">Un havre de saveurs au cœur de Tunis. Cuisine raffinée et ambiance chaleureuse depuis 1998.</p>
+      <div class="footer-socials">
+        <a href="#" class="footer-social-btn" title="Facebook">f</a>
+        <a href="#" class="footer-social-btn" title="Instagram">ig</a>
+        <a href="#" class="footer-social-btn" title="TikTok">tt</a>
+      </div>
+    </div>
+ 
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="accueil.html">Accueil</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="reservation.html">Réservation</a></li>
+        <li><a href="events.html">Événements</a></li>
+        <li><a href="commande.html">Commander</a></li>
+      </ul>
+    </div>
+ 
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="commande.html">Livraison</a></li>
+        <li><a href="reclamation.html">Contact</a></li>
+        <li><a href="inscription.html">Créer un compte</a></li>
+        <li><a href="login.html">Connexion</a></li>
+      </ul>
+    </div>
+ 
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>12, Avenue Habib Bourguiba<br/>Tunis, 1001</p>
+      <p>+216 71 234 567</p>
+      <p>contact@friendsandfries.tn</p>
+      <p>Lun–Ven : 10h – 00h30<br/>Sam–Dim : 9h00 – 02h00</p>
+    </div>
+ 
+  </div>
+  <p class="footer-copy">&copy; 2026 Friends And Fries · Tous droits réservés · Tunis, Tunisie</p>
+</footer>
+ 
+  <div class="toast" id="toast"></div>
+ 
+  <div class="modal-overlay" id="modalResaOk">
+    <div class="modal-box anim-scale-in">
+      <div class="modal-icon">🎉</div>
+      <h2>Réservation envoyée !</h2>
+      <p id="modalResaMsg" style="color:var(--text-muted);margin-bottom:20px"></p>
+      <div class="modal-details" id="modalResaDetails"></div>
+      <a href="reservation.html">
+        <button class="btn btn-gold btn-full" style="margin-top:20px;padding:14px">
+          Voir mes réservations →
+        </button>
+      </a>
+    </div>
+  </div>
+ 
+</body>
+</html> 

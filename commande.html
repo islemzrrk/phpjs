@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Friends And Fries — Commander</title>
+  <link rel="stylesheet" href="shared.css"/>
+  <link rel="stylesheet" href="commande.css"/>
+  <script src="api.js"></script>
+  <script src="shared.js"></script>
+  <script src="commande.js"></script>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">
+    <img src="logo.png" alt="Logo Café" class="logo-img">
+    <span class="logo-text">Friends And Fries</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="accueil.html" class="nav-link">Accueil</a></li>
+    <li><a href="menu.html" class="nav-link">Menu</a></li>
+    <li><a href="reservation.html" class="nav-link">Réservation</a></li>
+    <li><a href="commande.html" class="nav-link active">Commander</a></li>
+    <li><a href="reclamation.html" class="nav-link">Contact</a></li>
+    <li><a href="events.html" class="nav-link">Evenements</a></li>
+
+  </ul>
+  <div class="nav-actions">
+    <span id="navUser" class="nav-user-name"></span>
+    <a href="login.html"><button class="nav-btn-ghost" id="navBtnLogin">Connexion</button></a>
+    <button class="nav-btn-ghost" id="navBtnLogout" style="display:none">Déconnexion</button>
+  </div>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-drawer" id="mobileDrawer">
+  <a href="index.html">Accueil</a>
+  <a href="menu.html">Menu</a>
+  <a href="reservation.html">Réservation</a>
+  <a href="commande.html">Commander</a>
+  <a href="login.html">Connexion</a>
+</div>
+
+<div class="page-wrap">
+  <div class="page-hero">
+    <span class="page-tag">Commande en ligne</span>
+    <h1 class="page-title">Votre <em>commande</em></h1>
+    <p class="page-sub">Composez votre repas et procédez au paiement en toute simplicité.</p>
+    <div class="page-divider"></div>
+  </div>
+
+  <div class="cmd-layout">
+    <!-- LEFT: MENU SÉLECTEUR -->
+    <div class="cmd-left">
+      <div class="cmd-filters">
+        <button class="cmd-filter active" data-cat="all">Tout</button>
+        <button class="cmd-filter" data-cat="Plat principal">Plats</button>
+        <button class="cmd-filter" data-cat="Dessert">Desserts</button>
+        <button class="cmd-filter" data-cat="Boisson">Boissons</button>
+      </div>
+      <div class="cmd-grid" id="cmdGrid"></div>
+    </div>
+
+    <!-- RIGHT: PANIER -->
+    <div class="cmd-right">
+      <div class="panier-box" id="panierBox">
+        <div class="panier-head">
+          <h3>🛒 Panier</h3>
+          <button class="btn btn-ghost-sm" id="btnViderPanier">Vider</button>
+        </div>
+        <div id="panierItems" class="panier-items">
+          <div class="panier-vide">
+            <span>🛒</span>
+            <p>Votre panier est vide</p>
+            <small>Ajoutez des plats depuis le menu</small>
+          </div>
+        </div>
+
+        <!-- PAIEMENT -->
+        <div class="panier-footer" id="panierFooter" style="display:none">
+          <div class="panier-subtotal">
+            <span>Sous-total</span><span id="panierSubtotal">0.000 TND</span>
+          </div>
+          <div class="panier-livraison">
+            <span>Livraison</span><span id="panierLivraison">5.000 TND</span>
+          </div>
+          <p id="seuilMsg" style="display:none;font-size:0.75rem;color:var(--gold);text-align:center;padding:4px 0;"></p>
+          <div class="panier-total">
+            <span>Total</span><span id="panierTotal">0.000 TND</span>
+          </div>
+
+          <div class="paiement-mode">
+            <label class="form-label">Mode de paiement</label>
+            <div class="paiement-options">
+              <label class="pay-option">
+                <input type="radio" name="paiement" value="carte" checked onchange="toggleCarteForm()"/>
+                <span>💳 Carte bancaire</span>
+              </label>
+              <label class="pay-option">
+                <input type="radio" name="paiement" value="especes" onchange="toggleCarteForm()"/>
+                <span>💵 Espèces à la livraison</span>
+              </label>
+            </div>
+
+            <!-- Formulaire carte bancaire -->
+            <div id="carteForm" style="margin-top:14px;display:flex;flex-direction:column;gap:10px;">
+              <div class="form-group">
+                <label class="form-label">Numéro de carte</label>
+                <input type="text" id="carteNum" class="form-input" placeholder="1234 5678 9012 3456" maxlength="19" inputmode="numeric">
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <div class="form-group">
+                  <label class="form-label">Date d'expiration</label>
+                  <input type="text" id="carteExp" class="form-input" placeholder="MM/AA" maxlength="5">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">CVV</label>
+                  <input type="text" id="carteCvv" class="form-input" placeholder="123" maxlength="3" inputmode="numeric">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Nom sur la carte</label>
+                <input type="text" id="carteNom" class="form-input" placeholder="PRÉNOM NOM">
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-gold btn-full" id="btnCommander" style="padding:15px">
+            Passer la commande
+          </button>
+        </div>
+      </div>
+
+      <!-- HISTORIQUE COMMANDES -->
+      <div class="cmd-history-box" id="cmdHistoryBox">
+        <h3>Mes commandes récentes</h3>
+        <div id="cmdHistory"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CONFIRMATION -->
+<div class="modal-overlay" id="modalConfirm">
+  <div class="modal-box anim-scale-in">
+    <div class="modal-icon">🎉</div>
+    <h2>Commande passée !</h2>
+    <p id="modalMsg"></p>
+    <div class="modal-details" id="modalDetails"></div>
+    <button class="btn btn-gold" id="btnModalClose" style="margin-top:24px; width:100%; padding:14px">
+      Parfait !
+    </button>
+  </div>
+</div>
+<footer class="footer">
+  <div class="footer-inner">
+ 
+    <!-- Colonne 1 : Brand -->
+    <div class="footer-brand">
+      <div class="footer-brand-logo">
+        <img src="logo.png" alt="Logo Friends And Fries"/>
+        <span class="footer-brand-name">Friends And Fries</span>
+      </div>
+      <p class="footer-brand-desc">Un havre de saveurs au cœur de Tunis. Cuisine raffinée et ambiance chaleureuse depuis 1998.</p>
+      <div class="footer-socials">
+        <a href="#" class="footer-social-btn" title="Facebook">f</a>
+        <a href="#" class="footer-social-btn" title="Instagram">ig</a>
+        <a href="#" class="footer-social-btn" title="TikTok">tt</a>
+      </div>
+    </div>
+ 
+    <!-- Colonne 2 : Navigation -->
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="accueil.html">Accueil</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="reservation.html">Réservation</a></li>
+        <li><a href="events.html">Événements</a></li>
+        <li><a href="commande.html">Commander</a></li>
+      </ul>
+    </div>
+ 
+    <!-- Colonne 3 : Services -->
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="commande.html">Livraison</a></li>
+        <li><a href="reclamation.html">Contact</a></li>
+        <li><a href="inscription.html">Créer un compte</a></li>
+        <li><a href="login.html">Connexion</a></li>
+      </ul>
+    </div>
+ 
+    <!-- Colonne 4 : Contact -->
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>12, Avenue Habib Bourguiba<br/>Tunis, 1001</p>
+      <p>+216 71 234 567</p>
+      <p>contact@friendsandfries.tn</p>
+      <p>Lun–Ven : 10h – 00h30<br/>Sam–Dim : 9h00 – 02h00</p>
+    </div>
+ 
+  </div>
+  <p class="footer-copy">&copy; 2026 Friends And Fries · Tous droits réservés · Tunis, Tunisie</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+</html>

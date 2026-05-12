@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Friends And Fries — Administration</title>
+  <link rel="stylesheet" href="shared.css"/>
+  <link rel="stylesheet" href="admin.css"/>
+  <script src="api.js"></script>
+  <script src="shared.js"></script>
+  <script src="admin.js" defer></script>
+</head>
+<body class="admin-body">
+
+<nav class="navbar">
+  <a href="accueil.html" class="nav-logo">
+    <img src="logo.png" alt="Logo" class="logo-img"/>
+    <span class="nav-logo-text">Friends And Fries</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="accueil.html" class="nav-link">Accueil</a></li>
+    <li><a href="menu.html" class="nav-link">Menu</a></li>
+    <li><a href="reservation.html" class="nav-link">Réservation</a></li>
+    <li><a href="commande.html" class="nav-link">Commander</a></li>
+    <li><a href="reclamation.html" class="nav-link">Contact</a></li>
+    <li><a href="events.html" class="nav-link">Evenements</a></li>
+  </ul>
+  <div class="nav-actions">
+    <span id="navUser" class="nav-user-name"></span>
+    <a href="login.html"><button class="nav-btn-ghost" id="navBtnLogin">Connexion</button></a>
+    <button class="nav-btn-ghost" id="navBtnLogout" style="display:none">Déconnexion</button>
+  </div>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mobile-drawer" id="mobileDrawer">
+  <a href="accueil.html">Accueil</a>
+  <a href="menu.html">Menu</a>
+  <a href="reservation.html">Réservation</a>
+  <a href="commande.html">Commander</a>
+  <a href="reclamation.html">Contact</a>
+  <a href="events.html">Événements</a>
+</div>
+
+<main class="admin-wrap">
+
+  <!-- ====== Header ====== -->
+  <div class="admin-header">
+    <div>
+      <h1>Tableau d'administration</h1>
+      <div class="admin-sub">Gérez le menu, les événements et les réclamations clients.</div>
+    </div>
+    <span class="admin-badge">⚙ Mode Admin</span>
+  </div>
+
+  <!-- ====== Tabs ====== -->
+  <div class="admin-tabs" role="tablist">
+    <button class="admin-tab active" data-panel="menu">
+      🍽️ Menu <span class="tab-count" id="countMenu">—</span>
+    </button>
+    <button class="admin-tab" data-panel="events">
+      🎉 Événements <span class="tab-count" id="countEvents">—</span>
+    </button>
+    <button class="admin-tab" data-panel="reclamations">
+      💬 Réclamations <span class="tab-count" id="countRec">—</span>
+    </button>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- ====================== PANEL : MENU ========================== -->
+  <!-- ============================================================== -->
+  <section class="admin-panel active" id="panel-menu">
+    <div class="admin-toolbar">
+      <input type="search" class="admin-search" id="menuSearch" placeholder="🔍 Rechercher un plat..."/>
+      <select class="admin-select" id="menuCategoryFilter">
+        <option value="">Toutes les catégories</option>
+        <option value="Boisson">Boisson</option>
+        <option value="Plat principal">Plat principal</option>
+        <option value="Dessert">Dessert</option>
+      </select>
+      <div class="filler"></div>
+      <button class="btn-admin btn-gold" id="btnAddPlat">+ Ajouter un plat</button>
+    </div>
+    <div class="admin-grid" id="menuGrid">
+      <div class="admin-loading">Chargement…</div>
+    </div>
+  </section>
+
+  <!-- ============================================================== -->
+  <!-- ==================== PANEL : EVENTS ========================== -->
+  <!-- ============================================================== -->
+  <section class="admin-panel" id="panel-events">
+    <div class="admin-toolbar">
+      <input type="search" class="admin-search" id="eventSearch" placeholder="🔍 Rechercher un événement..."/>
+      <div class="filler"></div>
+      <button class="btn-admin btn-gold" id="btnAddEvent">+ Ajouter un événement</button>
+    </div>
+    <div class="admin-grid" id="eventGrid">
+      <div class="admin-loading">Chargement…</div>
+    </div>
+  </section>
+
+  <!-- ============================================================== -->
+  <!-- =================== PANEL : RECLAMATIONS ===================== -->
+  <!-- ============================================================== -->
+  <section class="admin-panel" id="panel-reclamations">
+    <div class="admin-toolbar">
+      <input type="search" class="admin-search" id="recSearch" placeholder="🔍 Nom, email, sujet, numéro..."/>
+      <select class="admin-select" id="recStatutFilter">
+        <option value="">Tous les statuts</option>
+        <option value="En cours de traitement">⏳ En cours de traitement</option>
+        <option value="Résolu">✓ Résolu</option>
+        <option value="Fermé">✕ Fermé</option>
+      </select>
+      <div class="filler"></div>
+    </div>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>N°</th>
+            <th>Type</th>
+            <th>Client</th>
+            <th class="col-hide-mobile">Sujet</th>
+            <th class="col-hide-mobile">Priorité</th>
+            <th>Statut</th>
+            <th class="col-hide-mobile">Date</th>
+            <th style="text-align:right">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="recTbody">
+          <tr><td colspan="8" class="admin-loading">Chargement…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================================ -->
+<!-- ======================= MODAL PLAT ========================= -->
+<!-- ============================================================ -->
+<div class="modal-backdrop" id="platModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="platModalTitle">Nouveau plat</h2>
+      <button class="modal-close" data-close="platModal">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="platId"/>
+      <div class="form-row">
+        <label for="platNom">Nom du plat</label>
+        <input type="text" id="platNom" maxlength="80" placeholder="ex: Burger gourmet"/>
+        <div class="form-error" data-error-for="platNom"></div>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-row">
+          <label for="platCategorie">Catégorie</label>
+          <select id="platCategorie">
+            <option value="Boisson">Boisson</option>
+            <option value="Plat principal">Plat principal</option>
+            <option value="Dessert">Dessert</option>
+            <option value="Entrée">Entrée</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="platPrix">Prix (TND)</label>
+          <input type="number" id="platPrix" step="0.001" min="0.001" placeholder="12.500"/>
+          <div class="form-error" data-error-for="platPrix"></div>
+        </div>
+      </div>
+      <div class="form-row">
+        <label for="platActif">Statut</label>
+        <select id="platActif">
+          <option value="1">Actif (visible dans le menu)</option>
+          <option value="0">Désactivé (masqué)</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>Image du plat</label>
+        <label class="img-uploader" id="platImgUploader">
+          <input type="file" id="platImgInput" accept="image/jpeg,image/png,image/webp,image/gif"/>
+          <div class="upload-placeholder">
+            <span class="upload-icon">📷</span>
+            <div><strong>Cliquez pour choisir une image</strong></div>
+            <div style="font-size:0.78rem;margin-top:4px">JPG, PNG ou WEBP — max 5 Mo</div>
+          </div>
+        </label>
+        <div class="img-uploader-actions" id="platImgActions" style="display:none">
+          <button type="button" class="btn-icon" id="platImgChange">Changer</button>
+          <button type="button" class="btn-icon danger" id="platImgRemove">Retirer</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-admin btn-ghost" data-close="platModal">Annuler</button>
+      <button class="btn-admin btn-gold" id="btnSavePlat">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- ======================= MODAL EVENT ======================== -->
+<!-- ============================================================ -->
+<div class="modal-backdrop" id="eventModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="eventModalTitle">Nouvel événement</h2>
+      <button class="modal-close" data-close="eventModal">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="eventEditingId"/>
+      <div class="form-grid-2">
+        <div class="form-row">
+          <label for="eventId">Identifiant (slug)</label>
+          <input type="text" id="eventId" maxlength="40" placeholder="karaoke, italienne..."/>
+          <div class="form-help">Lettres, chiffres, _ et - (non modifiable après création)</div>
+          <div class="form-error" data-error-for="eventId"></div>
+        </div>
+        <div class="form-row">
+          <label for="eventPrix">Prix (TND)</label>
+          <input type="number" id="eventPrix" step="0.001" min="0" placeholder="0.000 (gratuit)"/>
+          <div class="form-error" data-error-for="eventPrix"></div>
+        </div>
+      </div>
+      <div class="form-row">
+        <label for="eventNom">Nom de l'événement</label>
+        <input type="text" id="eventNom" maxlength="120" placeholder="ex: Soirée Italienne"/>
+        <div class="form-error" data-error-for="eventNom"></div>
+      </div>
+      <div class="form-row">
+        <label for="eventDate">Date / horaire</label>
+        <input type="text" id="eventDate" maxlength="120" placeholder="ex: Samedi 30 Avril · 20h"/>
+        <div class="form-help">Texte libre — il s'affiche tel quel aux clients.</div>
+        <div class="form-error" data-error-for="eventDate"></div>
+      </div>
+      <div class="form-row">
+        <label for="eventPlaces">Nombre total de places</label>
+        <input type="number" id="eventPlaces" min="1" step="1" placeholder="50"/>
+        <div class="form-error" data-error-for="eventPlaces"></div>
+      </div>
+      <div class="form-row">
+        <label>Image (flyer / affiche)</label>
+        <label class="img-uploader" id="eventImgUploader">
+          <input type="file" id="eventImgInput" accept="image/jpeg,image/png,image/webp,image/gif"/>
+          <div class="upload-placeholder">
+            <span class="upload-icon">🖼️</span>
+            <div><strong>Cliquez pour choisir une affiche</strong></div>
+            <div style="font-size:0.78rem;margin-top:4px">JPG, PNG ou WEBP — max 5 Mo</div>
+          </div>
+        </label>
+        <div class="img-uploader-actions" id="eventImgActions" style="display:none">
+          <button type="button" class="btn-icon" id="eventImgChange">Changer</button>
+          <button type="button" class="btn-icon danger" id="eventImgRemove">Retirer</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-admin btn-ghost" data-close="eventModal">Annuler</button>
+      <button class="btn-admin btn-gold" id="btnSaveEvent">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- ==================== MODAL RECLAMATION ===================== -->
+<!-- ============================================================ -->
+<div class="modal-backdrop" id="recModal">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <h2 id="recModalTitle">Détail de la réclamation</h2>
+      <button class="modal-close" data-close="recModal">×</button>
+    </div>
+    <div class="modal-body" id="recModalBody">
+      <!-- Rempli par admin.js -->
+    </div>
+    <div class="modal-footer">
+      <button class="btn-admin btn-red" id="btnDeleteRec">Supprimer</button>
+      <div class="filler" style="flex:1"></div>
+      <button class="btn-admin btn-ghost" data-close="recModal">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- =================== MODAL CONFIRMATION ===================== -->
+<!-- ============================================================ -->
+<div class="modal-backdrop" id="confirmModal">
+  <div class="modal" style="max-width:420px">
+    <div class="modal-header">
+      <h2 id="confirmTitle">Confirmer</h2>
+      <button class="modal-close" data-close="confirmModal">×</button>
+    </div>
+    <div class="modal-body">
+      <p id="confirmMsg" style="margin:0;font-size:0.95rem;line-height:1.5">Êtes-vous sûr ?</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-admin btn-ghost" data-close="confirmModal">Annuler</button>
+      <button class="btn-admin btn-red" id="btnConfirmYes">Confirmer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast pour les notifications -->
+<div id="toast" class="toast"></div>
+
+</body>
+</html>

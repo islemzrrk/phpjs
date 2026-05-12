@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Le Café Élégant — Réservation</title>
+  <link rel="stylesheet" href="shared.css"/>
+  <link rel="stylesheet" href="reservation.css"/>
+  <script src="api.js"></script>
+  <script src="shared.js"></script>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">
+      <img src="logo.png" alt="Logo Café" class="logo-img">
+      <span class="logo-text">Friends And Fries</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="accueil.html" class="nav-link">Accueil</a></li>
+    <li><a href="menu.html" class="nav-link">Menu</a></li>
+    <li><a href="reservation.html" class="nav-link active">Réservation</a></li>
+    <li><a href="commande.html" class="nav-link ">Commander</a></li>
+    <li><a href="reclamation.html" class="nav-link ">Contact</a></li>
+    <li><a href="events.html" class="nav-link">Evenements</a></li>
+  </ul>
+  <div class="nav-actions">
+    <span id="navUser" class="nav-user-name"></span>
+    <a href="login.html"><button class="nav-btn-ghost" id="navBtnLogin">Connexion</button></a>
+    <button class="nav-btn-ghost" id="navBtnLogout" style="display:none">Déconnexion</button>
+  </div>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-drawer" id="mobileDrawer">
+  <a href="accueil.html">Accueil</a>
+  <a href="menu.html">Menu</a>
+  <a href="reservation.html">Réservation</a>
+  <a href="commande.html">Commander</a>
+  <a href="login.html">Connexion</a>
+</div>
+
+<div class="page-wrap">
+  <div class="page-hero">
+    <span class="page-tag">Réservation</span>
+    <h1 class="page-title">Réservez votre <em>table</em></h1>
+    <p class="page-sub">Garantissez votre expérience. Confirmation instantanée par numéro de réservation.</p>
+    <div class="page-divider"></div>
+  </div>
+
+  <div class="res-layout">
+    <aside class="res-aside anim-fade-up">
+      <div class="res-info-card">
+        <h3>Informations pratiques</h3>
+        <div class="res-info-list">
+          <div class="res-info-item">
+            <span class="res-info-icon">🕐</span>
+            <div>
+              <strong>Horaires</strong>
+              <p>Lundi – Vendredi : 10h00 – 00h30</p>
+              <p>Samedi – Dimanche : 09h00 – 02h00</p>
+            </div>
+          </div>
+          <div class="res-info-item">
+            <span class="res-info-icon">📍</span>
+            <div>
+              <strong>Adresse</strong>
+              <p>12, Avenue Habib Bourguiba<br/>Tunis, 1001, Tunisie</p>
+            </div>
+          </div>
+          <div class="res-info-item">
+            <span class="res-info-icon">📞</span>
+            <div>
+              <strong>Téléphone</strong>
+              <p>+216 71 234 567</p>
+            </div>
+          </div>
+          <div class="res-info-item">
+            <span class="res-info-icon">📧</span>
+            <div>
+              <strong>Email</strong>
+              <p>reservation@cafeelegant.tn</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="res-history-card" id="resHistoryWrap">
+        <h3>Mes réservations</h3>
+        <div id="resHistory"></div>
+      </div>
+    </aside>
+
+    <!-- FORM -->
+    <div class="res-form-wrap anim-fade-up-2">
+      <div class="res-steps">
+        <div class="res-step active" id="step1Ind">
+          <span class="step-num">1</span><span class="step-label">Vos infos</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="res-step" id="step2Ind">
+          <span class="step-num">2</span><span class="step-label">Date &amp; durée</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="res-step" id="step3Ind">
+          <span class="step-num">3</span><span class="step-label">Choisir une table</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="res-step" id="step4Ind">
+          <span class="step-num">4</span><span class="step-label">Confirmation</span>
+        </div>
+      </div>
+
+      <!-- STEP 1 -->
+      <div class="res-step-form" id="formStep1">
+        <h2>Vos informations</h2>
+        <div class="form-group" style="margin-bottom:16px">
+          <label class="form-label">Nom complet</label>
+          <input type="text" id="resNom" class="form-input" placeholder="Prénom Nom" required/>
+        </div>
+        <div class="form-row" style="margin-bottom:16px">
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" id="resEmail" class="form-input" placeholder="email@exemple.com"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Téléphone</label>
+            <input type="tel" id="resTel" class="form-input" placeholder="+216 XX XXX XXX"/>
+          </div>
+        </div>
+        <button class="btn btn-gold" id="btnStep1">Continuer →</button>
+      </div>
+
+      <!-- STEP 2 : Date / heure / durée / personnes -->
+      <div class="res-step-form hidden" id="formStep2">
+        <h2>Quand voulez-vous venir ?</h2>
+        <div class="form-row" style="margin-bottom:16px">
+          <div class="form-group">
+            <label class="form-label">Date</label>
+            <input type="date" id="resDate" class="form-input" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Heure d'arrivée</label>
+            <select id="resHeure" class="form-select">
+              <option>09:00</option><option>10:00</option><option>11:00</option>
+              <option>12:00</option><option>13:00</option><option>14:00</option>
+              <option>15:00</option><option>16:00</option><option>17:00</option>
+              <option>18:00</option><option>19:00</option><option selected>20:00</option>
+              <option>21:00</option><option>22:00</option><option>23:00</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row" style="margin-bottom:16px">
+          <div class="form-group">
+            <label class="form-label">Durée souhaitée</label>
+            <select id="resDuree" class="form-select">
+              <option value="60">1 heure</option>
+              <option value="90" selected>1 h 30 (recommandé)</option>
+              <option value="120">2 heures</option>
+              <option value="180">3 heures</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nombre de personnes</label>
+            <select id="resPersonnes" class="form-select">
+              <option value="1">1 personne</option>
+              <option value="2" selected>2 personnes</option>
+              <option value="3">3 personnes</option>
+              <option value="4">4 personnes</option>
+              <option value="5">5 personnes</option>
+              <option value="6">6 personnes</option>
+              <option value="7">7 personnes</option>
+              <option value="8">8 personnes</option>
+              <option value="10">10 personnes</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:24px">
+          <label class="form-label">Remarques (optionnel)</label>
+          <textarea id="resNote" class="form-textarea" rows="3" placeholder="Occasion spéciale, allergies…"></textarea>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-outline" id="btnBack1">← Retour</button>
+          <button class="btn btn-gold" id="btnStep2">Voir le plan de salle →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3 : Plan de salle -->
+      <div class="res-step-form hidden" id="formStep3">
+        <div class="salle-wrap">
+          <div class="salle-header">
+            <h3>Sélectionnez votre table</h3>
+            <div class="salle-sub" id="salleSubtitle">
+              Cliquez sur une table libre.
+            </div>
+          </div>
+
+          <div class="salle-legende">
+            <div class="salle-legende-item"><span class="salle-legende-dot lg-libre"></span> Libre</div>
+            <div class="salle-legende-item"><span class="salle-legende-dot lg-occupe"></span> Occupée</div>
+            <div class="salle-legende-item"><span class="salle-legende-dot lg-petit"></span> Trop petite</div>
+            <div class="salle-legende-item"><span class="salle-legende-dot lg-select"></span> Sélectionnée</div>
+          </div>
+
+          <div class="salle-plan" id="sallePlan">
+            <div class="salle-loading">Chargement du plan de salle</div>
+          </div>
+
+          <div class="salle-stats" id="salleStats"></div>
+
+          <div id="tableInfoCard" class="table-info-card" style="display:none">
+            <div class="tic-left">
+              <strong id="ticTitre">Table sélectionnée</strong>
+              <div id="ticDetail" style="font-size:0.85rem;color:var(--text-muted);margin-top:4px"></div>
+            </div>
+            <button class="btn btn-gold" id="btnConfirmReservation">Confirmer la réservation ✓</button>
+          </div>
+
+          <div id="unavailWrap"></div>
+        </div>
+        <div class="btn-row" style="margin-top:20px">
+          <button class="btn btn-outline" id="btnBack2">← Modifier date/heure</button>
+        </div>
+      </div>
+
+      <!-- STEP 4 : Confirmation -->
+      <div class="res-step-form hidden" id="formStep4">
+        <div class="res-confirm">
+          <div class="res-confirm-icon">✅</div>
+          <h2>Réservation confirmée !</h2>
+          <p id="resConfirmMsg" class="res-confirm-msg"></p>
+          <div class="res-confirm-details" id="resConfirmDetails"></div>
+          <div class="btn-row" style="margin-top:24px; justify-content:center">
+            <button class="btn btn-gold" id="btnNewReservation">Nouvelle réservation</button>
+            <a href="menu.html"><button class="btn btn-outline">Voir le menu</button></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="footer">
+  <div class="footer-inner">
+ 
+    <div class="footer-brand">
+      <div class="footer-brand-logo">
+        <img src="logo.png" alt="Logo Friends And Fries"/>
+        <span class="footer-brand-name">Friends And Fries</span>
+      </div>
+      <p class="footer-brand-desc">Un havre de saveurs au cœur de Tunis. Cuisine raffinée et ambiance chaleureuse depuis 1998.</p>
+      <div class="footer-socials">
+        <a href="#" class="footer-social-btn" title="Facebook">f</a>
+        <a href="#" class="footer-social-btn" title="Instagram">ig</a>
+        <a href="#" class="footer-social-btn" title="TikTok">tt</a>
+      </div>
+    </div>
+ 
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="accueil.html">Accueil</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="reservation.html">Réservation</a></li>
+        <li><a href="events.html">Événements</a></li>
+        <li><a href="commande.html">Commander</a></li>
+      </ul>
+    </div>
+ 
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="commande.html">Livraison</a></li>
+        <li><a href="reclamation.html">Contact</a></li>
+        <li><a href="inscription.html">Créer un compte</a></li>
+        <li><a href="login.html">Connexion</a></li>
+      </ul>
+    </div>
+ 
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>12, Avenue Habib Bourguiba<br/>Tunis, 1001</p>
+      <p>+216 71 234 567</p>
+      <p>contact@friendsandfries.tn</p>
+      <p>Lun–Ven : 10h – 00h30<br/>Sam–Dim : 9h00 – 02h00</p>
+    </div>
+ 
+  </div>
+  <p class="footer-copy">&copy; 2026 Friends And Fries · Tous droits réservés · Tunis, Tunisie</p>
+</footer>
+<div class="toast" id="toast"></div>
+<script src="reservation.js"></script>
+</body>
+</html>

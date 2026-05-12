@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Friends And Fries — Inscription</title>
+  <link rel="stylesheet" href="shared.css"/>
+  <link rel="stylesheet" href="auth.css"/>
+  <script src="api.js"></script>
+  <script src="shared.js"></script>
+  <script src="inscription.js"></script>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="accueil.html" class="nav-logo">
+    <span class="nav-logo-icon">☕</span>
+    <span class="nav-logo-text">Friends And Fries</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="accueil.html"     class="nav-link">Accueil</a></li>
+    <li><a href="menu.html"        class="nav-link">Menu</a></li>
+    <li><a href="reservation.html" class="nav-link">Réservation</a></li>
+    <li><a href="commande.html"    class="nav-link">Commander</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="login.html"><button class="nav-btn-ghost">Connexion</button></a>
+  </div>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-drawer" id="mobileDrawer">
+  <a href="accueil.html">Accueil</a>
+  <a href="menu.html">Menu</a>
+  <a href="reservation.html">Réservation</a>
+  <a href="login.html">Connexion</a>
+</div>
+
+<div class="auth-layout">
+  <div class="auth-side">
+    <div class="auth-side-content">
+      <div class="auth-side-logo">🌟</div>
+      <h2>Rejoignez-nous</h2>
+      <p>Créez votre compte et profitez d'une expérience personnalisée dans notre café-resto.</p>
+      <div class="auth-side-features">
+        <div class="auth-feat">✓ Inscription gratuite</div>
+        <div class="auth-feat">✓ Réservation en ligne</div>
+        <div class="auth-feat">✓ Offres membres exclusives</div>
+        <div class="auth-feat">✓ Programme de fidélité</div>
+      </div>
+    </div>
+    <div class="auth-orb a1"></div>
+    <div class="auth-orb a2"></div>
+  </div>
+
+  <div class="auth-form-wrap">
+    <div class="auth-form-box anim-scale-in">
+      <div class="auth-form-header">
+        <h1>Créer un compte</h1>
+        <p>Rejoignez la famille Friends And Fries</p>
+      </div>
+
+      <form id="inscriptionForm">
+        <div class="form-row" style="margin-bottom:16px">
+          <div class="form-group">
+            <label class="form-label">Nom complet</label>
+            <input type="text" id="insNom" class="form-input" placeholder="Prénom Nom" required/>
+            <span class="form-error" id="errNom"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" id="insEmail" class="form-input" placeholder="email@exemple.com" required/>
+            <span class="form-error" id="errEmail"></span>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:16px">
+          <label class="form-label">Téléphone</label>
+          <input type="tel" id="insTel" class="form-input" placeholder="+216 XX XXX XXX" required/>
+          <span class="form-error" id="errTel"></span>
+        </div>
+        <div class="form-group" style="margin-bottom:16px">
+          <label class="form-label">Adresse (optionnel)</label>
+          <input type="text" id="insAdresse" class="form-input" placeholder="Votre adresse"/>
+        </div>
+        <div class="form-row" style="margin-bottom:16px">
+          <div class="form-group">
+            <label class="form-label">Mot de passe</label>
+            <input type="password" id="insPass" class="form-input" placeholder="6 caractères minimum" required minlength="6"/>
+            <span class="form-error" id="errPass"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Confirmer le mot de passe</label>
+            <input type="password" id="insPass2" class="form-input" placeholder="Retapez le mot de passe" required minlength="6"/>
+            <span class="form-error" id="errPass2"></span>
+          </div>
+        </div>
+
+        <div class="cgu-row">
+          <input type="checkbox" id="cgu" required/>
+          <label for="cgu">J'accepte les <a href="#">conditions générales d'utilisation</a></label>
+        </div>
+
+        <button type="submit" class="btn btn-gold btn-full" style="padding:16px; margin-top:24px">
+          Créer mon compte
+        </button>
+      </form>
+
+      <div class="auth-divider"><span>ou</span></div>
+      <div class="auth-switch">
+        Déjà un compte ?
+        <a href="login.html">Se connecter →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+</body>
+</html>

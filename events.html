@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Événements - Friends And Fries</title>
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="events.css">
+  <script src="api.js"></script>
+  <script src="shared.js"></script>
+<script src="events.js"></script>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <a href="accueil.html" class="nav-logo">
+    <img src="logo.png" alt="Logo" class="logo-img"/>
+    <span class="nav-logo-text">Friends And Fries</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="accueil.html" class="nav-link">Accueil</a></li>
+    <li><a href="menu.html" class="nav-link">Menu</a></li>
+    <li><a href="events.html" class="nav-link active">Événements</a></li>
+    <li><a href="reservation.html" class="nav-link">Réservation</a></li>
+    <li><a href="commande.html" class="nav-link">Commander</a></li>
+    <li><a href="reclamation.html" class="nav-link">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <span id="navUser" class="nav-user-name"></span>
+    <a href="login.html"><button class="nav-btn-ghost" id="navBtnLogin">Connexion</button></a>
+    <button class="nav-btn-ghost" id="navBtnLogout" style="display:none">Déconnexion</button>
+    <a href="reservation.html"><button class="nav-btn-gold">Réserver une table</button></a>
+  </div>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mobile-drawer" id="mobileDrawer">
+  <a href="accueil.html">Accueil</a>
+  <a href="menu.html">Menu</a>
+  <a href="events.html">Événements</a>
+  <a href="reservation.html">Réservation</a>
+  <a href="commande.html">Commander</a>
+  <a href="reclamation.html">Contact</a>
+  <a href="login.html">Connexion</a>
+</div>
+
+<section class="page-hero">
+  <span class="page-tag">Agenda 2026</span>
+  <h1 class="page-title">Nos <em>Événements</em></h1>
+  <p class="page-sub">Soirées thématiques, concerts live, masterclass culinaires — vivez des expériences uniques chez Friends And Fries.</p>
+  <div class="page-divider"></div>
+</section>
+
+<section class="filters-section">
+  <div class="filters-wrap" id="filters">
+    <button class="filter-btn active" data-filter="all">Tous les événements</button>
+    <button class="filter-btn" data-filter="live">Concerts live</button>
+    <button class="filter-btn" data-filter="cooking">Masterclass</button>
+    <button class="filter-btn" data-filter="theme">Soirées thématiques</button>
+    <button class="filter-btn" data-filter="karaoke">Karaoké</button>
+  </div>
+</section>
+
+<section class="events-section">
+  <div class="events-grid" id="eventsGrid">
+
+    <div class="event-card featured" data-cat="live theme">
+      <div class="event-visual">
+        <img src="events/gultrah.webp" alt="Gultrah Sound"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span style="display:none;font-size:3rem">🎵</span>
+        <span class="event-badge">Ce vendredi</span>
+      </div>
+      <div class="event-body">
+        <div class="event-meta">
+          <span>📅 Vendredi 11 Avril · 20h00 – 00h00</span>
+          <span>👥 50+ participants</span>
+        </div>
+        <h3 class="event-title">Soirée Live avec <em>Gultrah Sound</em> & Halim Yousfi</h3>
+        <p class="event-desc">Une soirée musicale exceptionnelle avec le groupe Gultrah Sound accompagné du talentueux Halim Yousfi. Ambiance garantie dans notre cadre chaleureux.</p>
+        <div class="event-price-tag">100 TND <span class="event-price-note">/ personne</span></div>
+        <button class="event-btn btn-gold" onclick="openModal('gultrah')">🎫 Réserver ma place</button>
+      </div>
+    </div>
+
+    <div class="event-card" data-cat="karaoke">
+      <div class="event-visual">
+        <img src="events/karaoke.jpg" alt="karaoke"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span style="display:none;font-size:3rem">🎤</span>
+      </div>
+      <div class="event-body">
+        <div class="event-meta">
+          <span>📅 Samedi 19 Avril · 21h – 01h</span>
+        </div>
+        <h3 class="event-title">Soirée <em>Karaoké Party</em></h3>
+        <p class="event-desc">Prenez le micro et libérez la star en vous ! Soirée pleine d'ambiance avec vos chansons préférées.</p>
+        <div class="event-price-tag free">Entrée libre <span class="event-price-note">· conso sur place</span></div>
+        <button class="event-btn" onclick="openModal('karaoke')">Participer →</button>
+      </div>
+    </div>
+
+    <div class="event-card" data-cat="cooking">
+      <div class="event-visual">
+        <img src="events/class.jpg" alt="cooking"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span style="display:none;font-size:3rem">👨‍🍳</span>
+      </div>
+      <div class="event-body">
+        <div class="event-meta">
+          <span>📅 Dimanche 27 Avril · 10h – 13h</span>
+          <span>👥 12 places seulement</span>
+        </div>
+        <h3 class="event-title">Masterclass <em>du Chef</em></h3>
+        <p class="event-desc">Apprenez les secrets de notre chef. Techniques, astuces et dégustation de vos créations. Tablier offert !</p>
+        <div class="event-price-tag">120 TND <span class="event-price-note">/ personne</span></div>
+        <button class="event-btn" onclick="openModal('masterclass')">S'inscrire →</button>
+      </div>
+    </div>
+
+    <div class="event-card" data-cat="theme">
+      <div class="event-visual">
+        <img src="events/Soirée Italienne.png" alt="karaoke"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span style="display:none;font-size:3rem">🍝</span>
+      </div>
+      <div class="event-body">
+        <div class="event-meta">
+          <span>📅 Samedi 30 Avril · 20h – 00h</span>
+          <span>👥 40 places</span>
+        </div>
+        <h3 class="event-title">Soirée <em>Italienne</em> 🇮🇹</h3>
+        <p class="event-desc">Pâtes fraîches, pizzas, tiramisu et musique italienne pour une soirée 100% dolce vita.</p>
+        <div class="event-price-tag">65 TND <span class="event-price-note">/ personne</span></div>
+        <button class="event-btn" onclick="openModal('italienne')">Réserver →</button>
+      </div>
+    </div>
+
+    <div class="event-card" data-cat="live theme">
+      <div class="event-visual">
+        <img src="events/Nuit Orientale.png" alt="karaoke"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span style="display:none;font-size:3rem">🌙</span>
+      </div>
+      <div class="event-body">
+        <div class="event-meta">
+          <span>📅 Samedi 3 Mai · 21h – 00h</span>
+          <span>👥 35 places</span>
+        </div>
+        <h3 class="event-title">Nuit <em>Orientale</em></h3>
+        <p class="event-desc">Mets orientaux raffinés et musique arabo-andalouse envoûtante. Une soirée magique dans une ambiance féerique.</p>
+        <div class="event-price-tag">75 TND <span class="event-price-note">/ personne</span></div>
+        <button class="event-btn" onclick="openModal('orientale')">Réserver →</button>
+      </div>
+    </div>
+
+    <div class="event-card" data-cat="karaoke">
+      <div class="event-visual">
+        <img src="events/acoustic night.png" alt="karaoke"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span style="display:none;font-size:3rem">🎸</span>
+      </div>
+      <div class="event-body">
+        <div class="event-meta">
+          <span>📅 Vendredi 10 Mai · 22h – 02h</span>
+        </div>
+        <h3 class="event-title">Acoustic <em>Night</em></h3>
+        <p class="event-desc">Soirée guitare acoustique avec des artistes locaux. Ambiance intimiste et boissons chaudes à volonté.</p>
+        <div class="event-price-tag free">Entrée libre</div>
+        <button class="event-btn" onclick="openModal('acoustic')">Réserver →</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="cta-section">
+  <span class="section-tag">Restez informé</span>
+  <h2 class="section-title">Ne manquez <em>aucun événement</em></h2>
+  <p class="section-desc">Abonnez-vous pour recevoir nos invitations exclusives et offres spéciales.</p>
+  <div class="cta-btns">
+    <button class="btn btn-gold" onclick="showToast('📧 Inscription newsletter réussie !', 'success')">Recevoir les invitations</button>
+    <a href="reservation.html"><button class="btn btn-outline">Réserver une table</button></a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-brand-logo">
+        <img src="logo.png" alt="Logo Friends And Fries"/>
+        <span class="footer-brand-name">Friends And Fries</span>
+      </div>
+      <p class="footer-brand-desc">Un havre de saveurs au cœur de Tunis. Cuisine raffinée et ambiance chaleureuse depuis 1998.</p>
+      <div class="footer-socials">
+        <a href="#" class="footer-social-btn" title="Facebook">f</a>
+        <a href="#" class="footer-social-btn" title="Instagram">ig</a>
+        <a href="#" class="footer-social-btn" title="TikTok">tt</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="accueil.html">Accueil</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="reservation.html">Réservation</a></li>
+        <li><a href="events.html">Événements</a></li>
+        <li><a href="commande.html">Commander</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="commande.html">Livraison</a></li>
+        <li><a href="reclamation.html">Contact</a></li>
+        <li><a href="inscription.html">Créer un compte</a></li>
+        <li><a href="login.html">Connexion</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>12, Avenue Habib Bourguiba<br/>Tunis, 1001</p>
+      <p>+216 71 234 567</p>
+      <p>contact@friendsandfries.tn</p>
+      <p>Lun–Ven : 10h – 00h30<br/>Sam–Dim : 9h00 – 02h00</p>
+    </div>
+  </div>
+  <p class="footer-copy">&copy; 2026 Friends And Fries · Tous droits réservés · Tunis, Tunisie</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <h3 id="modalTitle" style="font-family:var(--ff-display);font-size:1.5rem;margin-bottom:6px"></h3>
+    <div class="modal-event-info" id="modalInfo"></div>
+    <div class="form-group">
+      <label class="form-label">Votre nom complet</label>
+      <input type="text" id="fNom" class="form-input" placeholder="Prénom Nom">
+      <span class="form-error" id="errNom">Veuillez saisir votre nom (lettres uniquement, 2 à 50 caractères)</span>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Téléphone</label>
+        <input type="tel" id="fTel" class="form-input" placeholder="+216 12 345 678">
+        <span class="form-error" id="errTel">Format requis : +216XXXXXXXX</span>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Nombre de places</label>
+        <select id="fPlaces" class="form-select" onchange="updateTotal()">
+          <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+        </select>
+      </div>
+    </div>
+    <div class="total-box" id="totalBox" style="display:none">
+      <span class="total-label">Total à payer</span>
+      <span class="total-amount" id="totalAmount">0 TND</span>
+    </div>
+    <button class="btn btn-gold btn-full" onclick="confirmerReservation()" style="margin-top:12px">
+      Confirmer la réservation →
+    </button>
+  </div>
+</div>
+
+
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Friends And Fries — Connexion</title>
+  <link rel="stylesheet" href="shared.css"/>
+  <link rel="stylesheet" href="auth.css"/>
+  <script src="api.js"></script>
+  <script src="shared.js"></script>
+  <script src="login.js"></script>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="accueil.html" class="nav-logo">
+    <img src="logo.png" alt="Logo Café" class="logo-img">
+    <span class="nav-logo-text">Friends And Fries</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="accueil.html"     class="nav-link">Accueil</a></li>
+    <li><a href="menu.html"        class="nav-link">Menu</a></li>
+    <li><a href="reservation.html" class="nav-link">Réservation</a></li>
+    <li><a href="commande.html"    class="nav-link">Commander</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="inscription.html"><button class="nav-btn-ghost">S'inscrire</button></a>
+  </div>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-drawer" id="mobileDrawer">
+  <a href="accueil.html">Accueil</a>
+  <a href="menu.html">Menu</a>
+  <a href="reservation.html">Réservation</a>
+  <a href="commande.html">Commander</a>
+  <a href="inscription.html">S'inscrire</a>
+</div>
+
+<div class="auth-layout">
+  <div class="auth-side">
+    <div class="auth-side-content">
+      <div class="auth-side-logo"></div>
+      <h2>Bon retour parmi nous</h2>
+      <p>Connectez-vous pour gérer vos réservations, suivre vos commandes et bien plus encore.</p>
+      <div class="auth-side-features">
+        <div class="auth-feat">✓ Réservations instantanées</div>
+        <div class="auth-feat">✓ Historique de commandes</div>
+        <div class="auth-feat">✓ Offres exclusives</div>
+        <div class="auth-feat">✓ Suivi en temps réel</div>
+      </div>
+    </div>
+    <div class="auth-orb a1"></div>
+    <div class="auth-orb a2"></div>
+  </div>
+
+  <div class="auth-form-wrap">
+    <div class="auth-form-box anim-scale-in">
+      <div class="auth-form-header">
+        <h1>Connexion</h1>
+        <p>Accédez à votre espace client</p>
+      </div>
+
+      <form id="loginForm">
+        <div class="form-group" style="margin-bottom:20px">
+          <label class="form-label">Email</label>
+          <input type="email" id="loginEmail" class="form-input" placeholder="email@exemple.com" required/>
+          <span class="form-error" id="errEmail"></span>
+        </div>
+        <div class="form-group" style="margin-bottom:28px">
+          <label class="form-label">Mot de passe</label>
+          <input type="password" id="loginPass" class="form-input" placeholder="Votre mot de passe" required/>
+          <span class="form-error" id="errPass"></span>
+        </div>
+
+        <button type="submit" class="btn btn-gold btn-full" style="padding:16px">
+          Se connecter
+        </button>
+      </form>
+
+      <div class="auth-divider"><span>ou</span></div>
+
+      <div class="auth-switch">
+        Pas encore de compte ?
+        <a href="inscription.html">S'inscrire gratuitement →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+</body>
+</html>
